@@ -1,0 +1,165 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-size: 1.1rem;
+  font-family: "Roboto", sans-serif;
+}
+
+body {
+  width: 75vw;
+  height: 100vh;
+  margin: 0 auto;
+}
+
+a {
+  text-decoration: none;
+}
+
+button {
+  outline: none;
+  border: none;
+  cursor: pointer;
+}
+
+li {
+  list-style: none;
+}
+
+.follow_button {
+  background-color: rgb(15, 20, 24);
+  font-weight: semibold;
+  color: white;
+  padding: 0.75rem 1rem;
+  border-radius: 5rem;
+  width: 100%;
+}
+
+div#container {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: 19fr 30fr 24fr;
+  nav {
+    display: flex;
+    position: fixed;
+    gap: 0.5rem;
+    top: 0;
+    height: 100%;
+    grid-column: 1 / 2;
+    flex-direction: column;
+    padding: 1rem 1rem 1rem 5rem;
+    a {
+      color: #0f1418;
+      padding: 0.5rem 1rem;
+      font-size: 1.25rem;
+      border-radius: 5rem;
+      &:hover {
+        background-color: rgb(231, 231, 231);
+      }
+    }
+    div {
+      margin-top: auto;
+      gap: 1rem;
+      background-color: rgb(231, 231, 231);
+      padding: 0.5rem 1rem;
+      border-radius: 5rem;
+    }
+    button {
+      background-color: rgb(15, 20, 24);
+      font-weight: semibold;
+      color: white;
+      padding: 0.75rem 1rem;
+      border-radius: 5rem;
+      width: 100%;
+    }
+  }
+  main {
+    width: 100%;
+    height: 100%;
+    grid-column: 2 / 3;
+    border-left: 1px solid rgb(230, 230, 230);
+    border-right: 1px solid rgb(230, 230, 230);
+    span {
+      font-size: 20rem;
+    }
+  }
+  aside {
+    grid-column: 3 / 4;
+    margin: 1rem 2rem 1rem 1rem;
+    width: 100%;
+    height: 100%;
+    > form {
+      margin-bottom: 1rem;
+    }
+    > div {
+      height: 20rem;
+      border: 1px solid rgb(230, 230, 230);
+      border-radius: 1rem;
+      overflow: hidden;
+      height: auto;
+      margin-bottom: 1rem;
+      > h3 {
+        padding: 1rem;
+        font-size: 1.25rem;
+      }
+      li {
+        padding: 0.75rem 1rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        &:hover {
+          background-color: rgb(247, 247, 247);
+          cursor: pointer;
+        }
+        > a {
+          font-size: 0.9rem;
+          color: rgb(29, 155, 241);
+        }
+        .user_and_tag {
+          display: flex;
+          flex-direction: row;
+          gap: 0.5rem;
+        }
+        > div {
+          flex: 1;
+          height: auto;
+          border: none;
+          border-radius: 0;
+          overflow: visible;
+          margin-bottom: 0;
+          > img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+          }
+          .user_and_tag {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+          }
+        }
+        h4 {
+          font-size: 0.8rem;
+          font-weight: normal;
+          color: rgb(84, 84, 84);
+          margin-bottom: 0.25rem;
+        }
+        p {
+          font-size: 1rem;
+          font-weight: bold;
+        }
+        button {
+          font-size: 0.9rem;
+          padding: 0.5rem 1rem;
+          font-weight: bold;
+          width: fit-content;
+        }
+      }
+    }
+    #trending {
+      position: sticky;
+      top: 1rem;
+    }
+  }
+}
