@@ -1,0 +1,36 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: microservice_users_php
+    depends_on:
+      - mariadb
+    ports:
+      - 82:80
+    volumes:
+      - .:/var/www/html
+
+  mariadb:
+    image: mariadb:10.6.20
+    container_name: microservice_users_mariadb
+    environment:
+      MYSQL_ROOT_PASSWORD: password
+      MYSQL_DATABASE: microservice_users
+    volumes:
+      - mariadb_data:/var/lib/mysql
+    ports:
+      - 3308:3306
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: microservice_users_phpmyadmin
+    depends_on:
+      - mariadb
+    environment:
+      PMA_HOST: mariadb
+      MYSQL_ROOT_PASSWORD: password
+    ports:
+      - 8082:80
+volumes:
+  mariadb_data:
