@@ -1,122 +1,141 @@
+<?php
+require_once __DIR__ . "/x.php";
+// _noCache();
+session_start();
+
+if (!isset($_SESSION["user"])) {
+    header("location: /");
+    exit();
+}
+
+require_once __DIR__ . "/db.php";
+$q = "SELECT * FROM `posts` ORDER BY RAND() LIMIT 10";
+$stmt = $_db->prepare($q);
+$stmt->execute();
+$posts = $stmt->fetchAll();
+
+$current_user_pk = $_SESSION["user"]["user_pk"];
+$q = "SELECT * FROM `users` WHERE user_pk != :user_pk ORDER BY RAND() LIMIT 10";
+$stmt = $_db->prepare($q);
+$stmt->bindValue(":user_pk", $current_user_pk);
+$stmt->execute();
+$users_to_follow = $stmt->fetchAll();
+
+
+?>
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="app.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
     <script src="app.js" defer></script>
-    <title>Home</title>
+    <title>Welcome home <?php echo $_SESSION["user"]["user_first_name"]; ?></title>
 </head>
+
 <body>
     <div id="container">
+        <button class="burger" aria-label="Menu">
+            <i class="fa-solid fa-bars"></i>
+            <i class="fa-solid fa-xmark"></i>
+        </button>
         <nav>
-            <a href="">Home</a>
-            <a href="">Explore</a>
-            <a href="">Notifications</a>
-            <a href="">Messages</a>
-            <a href="">Grok</a>
-            <a href="">Bookmarks</a>
-            <a href="">Jobs</a>
-            <a href="">Communities</a>
-            <a href="">Premium</a>
-            <a href="">Verified Orgs</a>
-            <a href="">Profile</a>
-            <a href="">More</a>
-            <button>Post</button>
+            <ul>
+                <li><a href="#"><i class="fab fa-twitter"></i></a></li>
+                <li><a href="#"><i class="fa-solid fa-house"></i><span>Home</span></a></li>
+                <li><a href="#"><i class="fa-solid fa-magnifying-glass"></i><span>Explore</span></a></li>
+                <li><a href="#"><i class="fa-regular fa-bell"></i><span>Notifications</span></a></li>
+                <li><a href="#"><i class="fa-regular fa-envelope"></i><span>Messages</span></a></li>
+                <li><a href="#"><i class="fa-solid fa-atom"></i><span>Grok</span></a></li>
+                <li><a href="#"><i class="fa-regular fa-bookmark"></i><span>Bookmarks</span></a></li>
+                <li><a href="#"><i class="fa-solid fa-briefcase"></i><span>Jobs</span></a></li>
+                <li><a href="#"><i class="fa-solid fa-users"></i><span>Communities</span></a></li>
+                <li><a href="#"><i class="fa-solid fa-star"></i><span>Premium</span></a></li>
+                <li><a href="#"><i class="fa-solid fa-bolt"></i><span>Verified Orgs</span></a></li>
+                <li><a href="#"><i class="fa-regular fa-user"></i><span>Profile</span></a></li>
+                <li><a href="#"><i class="fa-solid fa-ellipsis"></i><span>More</span></a></li>
+                <li><a href="bridge-logout"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a></li>
+            </ul>
 
-            <div>
-                <span>Samim</span>
+            <button class="post-btn">Post</button>
+
+            <div id="profile_tag">
+                <img src="https://placehold.co/40x40?text=SS" alt="Profile">
+                <div>
+                    <div class="name">
+                        <?php echo $_SESSION["user"]["user_first_name"]; ?>
+                    </div>
+                    <div class="handle">
+                        <?php echo "@" . $_SESSION["user"]["user_email"]; ?>
+                    </div>
+                </div>
+                <i class="fa-solid fa-ellipsis option"></i>
             </div>
         </nav>
-        <main>
-            <span>1</span>
-            <span>2</span>
-            <span>3</span>
-            <span>4</span>
-            <span>5</span>
-            <span>6</span>
-            <span>7</span>
-            <span>8</span>
-            <span>9</span>
-            <span>10</span>
-        </main>
-        
-        <aside>
-         <form>
-            <input type="text" placeholder="Search">
-         </form>
-         <div id="whats-happening">
-            <h3>What's happening</h3>   
-            <li>
-                <div>
-                    <h4>Trending in Denmark</h4>
-                    <p>Grækenland</p>
-                </div>
-                <button style="background-color: transparent;">...</button>
-            </li>
-            <li>
-                <div>
-                    <h4>Trending in Denmark</h4>
-                    <p>Wild</p>
-                </div>
-                <button style="background-color: transparent;">...</button>
-            </li>
-            <li>
-                <div>
-                    <h4>Politics · Trending</h4>
-                    <p>Western</p>
-                </div>
-                <button style="background-color: transparent;">...</button>
-            </li>
-            <li>
-                <div>
-                    <h4>Trending in Denmark</h4>
-                    <p>Venstre</p>
-                </div>
-                <button style="background-color: transparent;">...</button>
-            </li>
-            <li>
-             <a href="">Show more</a>
-            </li>
-         </div>
-         <div id="trending">
-            <h3>Who to follow</h3>
-            <li>
-                <div class="user_and_tag">
-                    <img src="https://placehold.co/40x40?text=JD" alt="">
-                    <div class="user_and_tag">
-                        <p>John Doe</p>
-                        <h4>@john_doe</h4>
-                    </div>
-                </div>
-                <button class="follow_button">Follow</button>
-            </li>
-                <li>
-                    <div class="user_and_tag">
-                        <img src="https://placehold.co/40x40?text=RR" alt="">
-                        <div class="user_and_tag">
-                            <p>Richard Roe</p>
-                            <h4>@richard_roe</h4>
-                        </div>
-                    </div>
-                    <button class="follow_button">Follow</button>
-                </li>
-            <li>
-                <div class="user_and_tag">
-                    <img src="https://placehold.co/40x40?text=JS" alt="">
-                    <div class="user_and_tag">
-                        <p>John Smith</p>
-                        <h4>@john_smith</h4>
-                    </div>
-                </div>
-                <button class="follow_button">Follow</button>
-            </li>
-            <li>
-             <a href="">Show more</a>
-            </li>
-         </div>
 
+        <main>
+            <?php
+            foreach ($posts as $post) {
+                require __DIR__ . "/_tweet.php";
+            }
+            ?>
+        </main>
+        <aside>
+            <form action="">
+                <input type="text" placeholder="Search Twitter">
+                <button>Search</button>
+            </form>
+            <div class="happening-now">
+                <h2>What's happening now</h2>
+                <div class="trending">
+                    <div class="trending-item">
+                        <div class="trending-info">
+                            <span class="item_title">Trending in Denmark</span>
+                            <p>Grækenland</p>
+                        </div>
+                        <span class="option">⋮</span>
+                    </div>
+                    <div class="trending-item">
+                        <div class="trending-info">
+                            <span class="item_title">Politics . Trending</span>
+                            <p>Syria</p>
+                        </div>
+                        <span class="option">⋮</span>
+                    </div>
+                    <div class="trending-item">
+                        <div class="trending-info">
+                            <span class="item_title">Bussiness . Trending</span>
+                            <p>#AlgoTrading</p>
+                        </div>
+                        <span class="option">⋮</span>
+                    </div>
+                    <div class="trending-item">
+                        <div class="trending-info">
+                            <span class="item_title">Trending in Denmark</span>
+                            <p>Italien</p>
+                        </div>
+                        <span class="option">⋮</span>
+                    </div>
+                    <button class="show-more-btn">Show more</button>
+                </div>
+
+            </div>
+            <hr>
+            <div class="who-to-follow">
+                <h2>Who to follow</h2>
+                <div class="follow-suggestion">
+                    <?php
+                    foreach ($users_to_follow as $user) {
+                        require __DIR__ . "/_who_to_follow.php";
+                    }
+                    ?>
+                    <button class="show-more-btn">Show more</button>
+                </div>
         </aside>
     </div>
 </body>
+
 </html>

@@ -1,4 +1,5 @@
 <form action="bridge-signup" method="POST">
-    <input name="password" type="password" placeholder="Password">
-    <button>Sign up</button>
+
+<input name="password" type="text">
+<button>Sign Up</button>
 </form>

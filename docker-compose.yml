@@ -3,7 +3,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: company_php
+    container_name: company_php_2
     depends_on:
       - mariadb
     ports:
@@ -13,7 +13,7 @@ services:
 
   mariadb:
     image: mariadb:10.6.20
-    container_name: company_mariadb
+    container_name: company_mariadb_2
     environment:
       MYSQL_ROOT_PASSWORD: password
       MYSQL_DATABASE: company
@@ -24,7 +24,7 @@ services:
 
   phpmyadmin:
     image: phpmyadmin/phpmyadmin
-    container_name: company_phpmyadmin
+    container_name: company_phpmyadmin_2
     depends_on:
       - mariadb
     environment:
